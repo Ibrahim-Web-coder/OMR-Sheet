@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OMR Answer Sheet - Mathematics SSC-I (Grade IX) - 200 MCQs</title>
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  @page {
+    size: A4;
+    margin: 8mm;
+  }
+
+  @media print {
+    .no-print { display: none !important; }
+    .page { page-break-after: always; }
+    .page:last-child { page-break-after: avoid; }
+    body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+
+  body {
+    font-family: 'Arial', 'Helvetica', sans-serif;
+    background: #e0e0e0;
+    font-size: 10px;
+    color: #000;
+  }
+
+  .no-print {
+    text-align: center;
+    padding: 20px;
+    background: #1a5276;
+    color: white;
+    font-size: 16px;
+  }
+
+  .no-print button {
+    background: #fff;
+    color: #1a5276;
+    border: none;
+    padding: 12px 40px;
+    font-size: 18px;
+    font-weight: bold;
+    border-radius: 6px;
+    cursor: pointer;
+    margin: 10px;
+  }
+
+  .no-print button:hover {
+    background: #d4efdf;
+  }
+
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 10px auto;
+    background: #fff;
+    padding: 6mm 8mm;
+    border: 3px solid #000;
+    position: relative;
+  }
+
+  /* Timing marks */
+  .timing-marks-left,
+  .timing-marks-right {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 5mm;
+  }
+
+  .timing-marks-left { left: 0; }
+  .timing-marks-right { right: 0; }
+
+  .timing-mark {
+    width: 5mm;
+    height: 2.5mm;
+    background: #000;
+    margin-bottom: 5.5mm;
+  }
+
+  .timing-mark:first-child {
+    margin-top: 10mm;
+  }
+
+  /* Header */
+  .header {
+    border: 2px solid #000;
+    padding: 4px 8px;
+    margin-bottom: 4px;
+    margin-left: 6mm;
+    margin-right: 6mm;
+  }
+
+  .header-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2px solid #000;
+    padding-bottom: 4px;
+    margin-bottom: 4px;
+  }
+
+  .logo-area {
+    width: 60px;
+    height: 60px;
+    border: 2px solid #000;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 6px;
+    text-align: center;
+    font-weight: bold;
+    line-height: 1.1;
+  }
+
+  .header-title {
+    text-align: center;
+    flex: 1;
+    padding: 0 10px;
+  }
+
+  .header-title h1 {
+    font-size: 13px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .header-title h2 {
+    font-size: 11px;
+    font-weight: bold;
+    margin-top: 2px;
+  }
+
+  .header-title h3 {
+    font-size: 10px;
+    font-weight: normal;
+    margin-top: 1px;
+  }
+
+  .version-box {
+    border: 2px solid #000;
+    padding: 4px 8px;
+    text-align: center;
+    font-weight: bold;
+    font-size: 10px;
+    min-width: 70px;
+  }
+
+  /* Student Info */
+  .student-info {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 4px;
+    margin-left: 6mm;
+    margin-right: 6mm;
+  }
+
+  .info-left {
+    flex: 1;
+    border: 1.5px solid #000;
+    padding: 4px 6px;
+  }
+
+  .info-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 3px;
+    font-size: 9px;
+  }
+
+  .info-row label {
+    font-weight: bold;
+    min-width: 85px;
+    font-size: 8.5px;
+  }
+
+  .info-row .line {
+    flex: 1;
+    border-bottom: 1px solid #000;
+    min-height: 14px;
+    margin-left: 4px;
+  }
+
+  /* Roll Number Bubbles */
+  .roll-section {
+    border: 1.5px solid #000;
+    padding: 4px 6px;
+    width: 180px;
+  }
+
+  .roll-section h4 {
+    font-size: 8px;
+    text-align: center;
+    margin-bottom: 3px;
+    font-weight: bold;
+  }
+
+  .roll-grid {
+    display: flex;
+    gap: 2px;
+    justify-content: center;
+  }
+
+  .roll-column {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1px;
+  }
+
+  .roll-column .digit-box {
+    width: 16px;
+    height: 14px;
+    border: 1px solid #000;
+    text-align: center;
+    font-size: 8px;
+    font-weight: bold;
+    line-height: 14px;
+  }
+
+  .roll-bubble {
+    width: 14px;
+    height: 14px;
+    border: 1.5px solid #000;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 6px;
+    font-weight: bold;
+    cursor: default;
+  }
+
+  /* Instructions */
+  .instructions {
+    border: 1.5px solid #000;
+    padding: 3px 6px;
+    margin-bottom: 3px;
+    margin-left: 6mm;
+    margin-right: 6mm;
+    background: #f9f9f9;
+  }
+
+  .instructions h4 {
+    font-size: 8px;
+    font-weight: bold;
+    margin-bottom: 2px;
+    text-decoration: underline;
+  }
+
+  .instructions ul {
+    font-size: 7px;
+    padding-left: 12px;
+    line-height: 1.4;
+  }
+
+  .instructions .example {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 7px;
+    margin-left: 10px;
+  }
+
+  .example .bubble-correct {
+    width: 10px;
+    height: 10px;
+    border: 1.5px solid #000;
+    border-radius: 50%;
+    background: #000;
+    display: inline-block;
+  }
+
+  .example .bubble-wrong {
+    width: 10px;
+    height: 10px;
+    border: 1.5px solid #000;
+    border-radius: 50%;
+    background: #fff;
+    display: inline-block;
+  }
+
+  /* Answer Grid */
+  .answer-section {
+    margin-left: 6mm;
+    margin-right: 6mm;
+  }
+
+  .section-title {
+    background: #000;
+    color: #fff;
+    text-align: center;
+    padding: 3px;
+    font-size: 9px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 2px;
+  }
+
+  .answer-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0;
+    border: 1.5px solid #000;
+  }
+
+  .answer-column {
+    flex: 1;
+    min-width: 0;
+    border-right: 1px solid #000;
+  }
+
+  .answer-column:last-child {
+    border-right: none;
+  }
+
+  .answer-column-header {
+    display: flex;
+    align-items: center;
+    background: #e8e8e8;
+    border-bottom: 1.5px solid #000;
+    padding: 2px 0;
+    font-weight: bold;
+    font-size: 7.5px;
+  }
+
+  .answer-column-header .q-label {
+    width: 28px;
+    text-align: center;
+    font-size: 7px;
+  }
+
+  .answer-column-header .bubble-labels {
+    display: flex;
+    flex: 1;
+    justify-content: space-around;
+  }
+
+  .answer-column-header .bubble-labels span {
+    width: 18px;
+    text-align: center;
+    font-weight: bold;
+    font-size: 8px;
+  }
+
+  .answer-row {
+    display: flex;
+    align-items: center;
+    border-bottom: 0.5px solid #ccc;
+    padding: 1.2px 0;
+    min-height: 15px;
+  }
+
+  .answer-row:nth-child(even) {
+    background: #fafafa;
+  }
+
+  .answer-row:nth-child(5n+1) {
+    border-bottom: 1px solid #999;
+  }
+
+  .answer-row .q-num {
+    width: 28px;
+    text-align: center;
+    font-weight: bold;
+    font-size: 8px;
+    color: #000;
+  }
+
+  .answer-row .bubbles {
+    display: flex;
+    flex: 1;
+    justify-content: space-around;
+  }
+
+  .bubble {
+    width: 13px;
+    height: 13px;
+    border: 1.8px solid #000;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0;
+    background: #fff;
+    transition: background 0.1s;
+  }
+
+  .bubble:hover {
+    background: #e0e0e0;
+    cursor: pointer;
+  }
+
+  .bubble.filled {
+    background: #000;
+  }
+
+  /* Signature area */
+  .signature-area {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 4px;
+    margin-left: 6mm;
+    margin-right: 6mm;
+    padding: 4px 0;
+    border-top: 1.5px solid #000;
+    font-size: 8px;
+  }
+
+  .signature-area .sig-block {
+    text-align: center;
+  }
+
+  .signature-area .sig-line {
+    width: 140px;
+    border-bottom: 1px solid #000;
+    margin-bottom: 2px;
+    min-height: 20px;
+  }
+
+  /* Page number */
+  .page-number {
+    text-align: center;
+    font-size: 8px;
+    font-weight: bold;
+    margin-top: 3px;
+    padding-top: 3px;
+    border-top: 1px solid #000;
+  }
+
+  /* Barcode area */
+  .barcode-area {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-left: 6mm;
+    margin-right: 6mm;
+    margin-bottom: 3px;
+    padding: 2px 0;
+  }
+
+  .barcode {
+    display: flex;
+    gap: 1px;
+    align-items: flex-end;
+    height: 25px;
+  }
+
+  .barcode .bar {
+    background: #000;
+    width: 1.5px;
+  }
+
+  .barcode .bar.thin { width: 1px; }
+  .barcode .bar.thick { width: 3px; }
+  .barcode .bar.space { width: 2px; background: transparent; }
+
+  /* Corner marks */
+  .corner-mark {
+    position: absolute;
+    width: 12mm;
+    height: 12mm;
+  }
+
+  .corner-tl {
+    top: 3mm;
+    left: 3mm;
+    border-top: 3px solid #000;
+    border-left: 3px solid #000;
+  }
+
+  .corner-tr {
+    top: 3mm;
+    right: 3mm;
+    border-top: 3px solid #000;
+    border-right: 3px solid #000;
+  }
+
+  .corner-bl {
+    bottom: 3mm;
+    left: 3mm;
+    border-bottom: 3px solid #000;
+    border-left: 3px solid #000;
+  }
+
+  .corner-br {
+    bottom: 3mm;
+    right: 3mm;
+    border-bottom: 3px solid #000;
+    border-right: 3px solid #000;
+  }
+
+  /* Center registration marks */
+  .reg-mark-top {
+    position: absolute;
+    top: 3mm;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 8mm;
+    height: 2mm;
+    background: #000;
+  }
+
+  .reg-mark-bottom {
+    position: absolute;
+    bottom: 3mm;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 8mm;
+    height: 2mm;
+    background: #000;
+  }
+
+  .footer-info {
+    text-align: center;
+    font-size: 7px;
+    color: #555;
+    margin-top: 2px;
+  }
+
+  .page-label {
+    margin-left: 6mm;
+    margin-right: 6mm;
+    margin-bottom: 2px;
+  }
+
+  .score-box {
+    border: 1.5px solid #000;
+    padding: 3px 6px;
+    margin-left: 6mm;
+    margin-right: 6mm;
+    margin-top: 3px;
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    font-size: 8px;
+    font-weight: bold;
+  }
+
+  .score-box .score-item {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .score-box .score-line {
+    width: 50px;
+    border-bottom: 1px solid #000;
+    min-height: 14px;
+  }
+</style>
+</head>
+<body>
+
+<!-- Print Button -->
+<div class="no-print">
+  <h2>📄 OMR Answer Sheet — Mathematics SSC-I (Grade IX)</h2>
+  <p>FBISE | National Curriculum 2022-23 | 200 MCQs</p>
+  <button onclick="window.print()">🖨️ PRINT OMR SHEET</button>
+  <p style="font-size:12px; margin-top:10px;">Use A4 paper | Portrait orientation | Margins: Minimum</p>
+</div>
+
+<!-- ===================== PAGE 1 ===================== -->
+<div class="page" id="page1">
+  <!-- Corner registration marks -->
+  <div class="corner-mark corner-tl"></div>
+  <div class="corner-mark corner-tr"></div>
+  <div class="corner-mark corner-bl"></div>
+  <div class="corner-mark corner-br"></div>
+  <div class="reg-mark-top"></div>
+  <div class="reg-mark-bottom"></div>
+
+  <!-- Header -->
+  <div class="header">
+    <div class="header-top">
+      <div class="logo-area">
+        FBISE<br>ISLAMABAD
+      </div>
+      <div class="header-title">
+        <h1>Federal Board of Intermediate & Secondary Education</h1>
+        <h2>OMR Answer Sheet — Mathematics SSC-I (Grade IX)</h2>
+        <h3>National Curriculum 2022-23 &nbsp;|&nbsp; Total MCQs: 200 &nbsp;|&nbsp; Total Marks: 200</h3>
+      </div>
+      <div class="version-box">
+        VERSION<br><br>
+        <span style="font-size:16px; border:2px solid #000; padding:2px 8px;">A</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Student Info + Roll Number -->
+  <div class="student-info">
+    <div class="info-left">
+      <div class="info-row">
+        <label>Student Name:</label>
+        <div class="line"></div>
+      </div>
+      <div class="info-row">
+        <label>Father's Name:</label>
+        <div class="line"></div>
+      </div>
+      <div class="info-row">
+        <label>Examination Center:</label>
+        <div class="line"></div>
+      </div>
+      <div class="info-row">
+        <label>Date of Exam:</label>
+        <div class="line" style="max-width:80px;"></div>
+        <label style="min-width:50px; margin-left:10px;">Subject:</label>
+        <div class="line" style="max-width:100px;"></div>
+      </div>
+    </div>
+    <div class="roll-section">
+      <h4>ROLL NUMBER</h4>
+      <div class="roll-grid" id="rollGrid">
+        <!-- Generated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Barcode Area -->
+  <div class="barcode-area">
+    <div class="barcode" id="barcode1"></div>
+    <div style="font-size:7px; font-weight:bold;">SHEET 1 OF 4</div>
+    <div class="barcode" id="barcode2"></div>
+  </div>
+
+  <!-- Instructions -->
+  <div class="instructions">
+    <h4>INSTRUCTIONS FOR CANDIDATES:</h4>
+    <ul style="display:flex; gap:15px; flex-wrap:wrap; list-style:none; padding:0;">
+      <li>1. Use BLACK or BLUE ballpoint pen only.</li>
+      <li>2. Fill bubble completely:
+        <span class="example">
+          Correct: <span class="bubble-correct"></span> &nbsp;
+          Wrong: <span class="bubble-wrong"></span>
+        </span>
+      </li>
+      <li>3. NO erasing, overwriting, or whitener.</li>
+      <li>4. Mark only ONE bubble per question.</li>
+      <li>5. Multiple/unclear marks = zero for that question.</li>
+      <li>6. No negative marking.</li>
+    </ul>
+  </div>
+
+  <!-- Section Title -->
+  <div class="answer-section">
+    <div class="section-title">SECTION 1 — QUESTIONS 1 TO 50 (Domain A: Numbers & Algebra / Domain B: Geometry)</div>
+    <div class="answer-grid" id="grid1">
+      <!-- Generated by JS -->
+    </div>
+  </div>
+
+  <!-- Signature -->
+  <div class="signature-area">
+    <div class="sig-block">
+      <div class="sig-line"></div>
+      <div>Candidate's Signature</div>
+    </div>
+    <div class="sig-block">
+      <div class="sig-line"></div>
+      <div>Invigilator's Signature</div>
+    </div>
+    <div class="sig-block">
+      <div class="sig-line"></div>
+      <div>Examiner's Signature</div>
+    </div>
+  </div>
+
+  <div class="page-number">Page 1 of 4</div>
+  <div class="footer-info">FBISE — Mathematics SSC-I (Grade IX) — OMR Answer Sheet — Curriculum 2022-23</div>
+</div>
+
+<!-- ===================== PAGE 2 ===================== -->
+<div class="page" id="page2">
+  <div class="corner-mark corner-tl"></div>
+  <div class="corner-mark corner-tr"></div>
+  <div class="corner-mark corner-bl"></div>
+  <div class="corner-mark corner-br"></div>
+  <div class="reg-mark-top"></div>
+  <div class="reg-mark-bottom"></div>
+
+  <div class="barcode-area" style="margin-top:4px;">
+    <div class="barcode" id="barcode3"></div>
+    <div style="font-size:9px; font-weight:bold;">MATHEMATICS SSC-I — OMR SHEET — PAGE 2 OF 4</div>
+    <div class="barcode" id="barcode4"></div>
+  </div>
+
+  <div class="answer-section">
+    <div class="section-title">SECTION 2 — QUESTIONS 51 TO 100 (Domain A: Factorization & Equations / Domain B: Coordinate Geometry)</div>
+    <div class="answer-grid" id="grid2">
+      <!-- Generated by JS -->
+    </div>
+  </div>
+
+  <div style="height:6px;"></div>
+
+  <div class="answer-section">
+    <div class="section-title">SECTION 3 — QUESTIONS 101 TO 150 (Domain B: Geometry, Trigonometry, Bearings & Constructions)</div>
+    <div class="answer-grid" id="grid3">
+      <!-- Generated by JS -->
+    </div>
+  </div>
+
+  <div class="signature-area">
+    <div class="sig-block">
+      <div class="sig-line"></div>
+      <div>Candidate's Signature</div>
+    </div>
+    <div class="sig-block">
+      <div class="sig-line"></div>
+      <div>Invigilator's Signature</div>
+    </div>
+  </div>
+
+  <div class="page-number">Page 2 of 4</div>
+  <div class="footer-info">FBISE — Mathematics SSC-I (Grade IX) — OMR Answer Sheet — Curriculum 2022-23</div>
+</div>
+
+<!-- ===================== PAGE 3 ===================== -->
+<div class="page" id="page3">
+  <div class="corner-mark corner-tl"></div>
+  <div class="corner-mark corner-tr"></div>
+  <div class="corner-mark corner-bl"></div>
+  <div class="corner-mark corner-br"></div>
+  <div class="reg-mark-top"></div>
+  <div class="reg-mark-bottom"></div>
+
+  <div class="barcode-area" style="margin-top:4px;">
+    <div class="barcode" id="barcode5"></div>
+    <div style="font-size:9px; font-weight:bold;">MATHEMATICS SSC-I — OMR SHEET — PAGE 3 OF 4</div>
+    <div class="barcode" id="barcode6"></div>
+  </div>
+
+  <div class="answer-section">
+    <div class="section-title">SECTION 4 — QUESTIONS 151 TO 200 (Domain C: Information Handling — Statistics & Probability)</div>
+    <div class="answer-grid" id="grid4">
+      <!-- Generated by JS -->
+    </div>
+  </div>
+
+  <div style="height:8px;"></div>
+
+  <!-- Score Summary Box -->
+  <div class="score-box">
+    <div class="score-item">Correct: <div class="score-line"></div> / 200</div>
+    <div class="score-item">Wrong: <div class="score-line"></div></div>
+    <div class="score-item">Percentage: <div class="score-line"></div> %</div>
+    <div class="score-item">Grade: <div class="score-line"></div></div>
+  </div>
+
+  <div class="signature-area">
+    <div class="sig-block">
+      <div class="sig-line"></div>
+      <div>Checked by (Examiner)</div>
+    </div>
+    <div class="sig-block">
+      <div class="sig-line"></div>
+      <div>Verified by (Head Examiner)</div>
+    </div>
+    <div class="sig-block">
+      <div class="sig-line"></div>
+      <div>Date of Checking</div>
+    </div>
+  </div>
+
+  <div class="page-number">Page 3 of 4</div>
+  <div class="footer-info">FBISE — Mathematics SSC-I (Grade IX) — OMR Answer Sheet — Curriculum 2022-23</div>
+</div>
+
+<!-- ===================== PAGE 4 — ANSWER KEY ===================== -->
+<div class="page" id="page4">
+  <div class="corner-mark corner-tl"></div>
+  <div class="corner-mark corner-tr"></div>
+  <div class="corner-mark corner-bl"></div>
+  <div class="corner-mark corner-br"></div>
+  <div class="reg-mark-top"></div>
+  <div class="reg-mark-bottom"></div>
+
+  <div class="barcode-area" style="margin-top:4px;">
+    <div class="barcode" id="barcode7"></div>
+    <div style="font-size:9px; font-weight:bold; color:red;">⚠ ANSWER KEY — CONFIDENTIAL — FOR EXAMINER USE ONLY ⚠</div>
+    <div class="barcode" id="barcode8"></div>
+  </div>
+
+  <div class="answer-section">
+    <div class="section-title" style="background:#8B0000;">✦ MASTER ANSWER KEY — QUESTIONS 1 TO 100 ✦</div>
+    <div class="answer-grid" id="gridKey1">
+      <!-- Generated by JS -->
+    </div>
+  </div>
+
+  <div style="height:4px;"></div>
+
+  <div class="answer-section">
+    <div class="section-title" style="background:#8B0000;">✦ MASTER ANSWER KEY — QUESTIONS 101 TO 200 ✦</div>
+    <div class="answer-grid" id="gridKey2">
+      <!-- Generated by JS -->
+    </div>
+  </div>
+
+  <div class="signature-area">
+    <div class="sig-block">
+      <div class="sig-line"></div>
+      <div>Controller of Examinations</div>
+    </div>
+    <div class="sig-block">
+      <div class="sig-line"></div>
+      <div>Head Examiner</div>
+    </div>
+    <div class="sig-block">
+      <div class="sig-line"></div>
+      <div>Date & Seal</div>
+    </div>
+  </div>
+
+  <div class="page-number">Page 4 of 4 — CONFIDENTIAL</div>
+  <div class="footer-info" style="color:red;">This page is strictly confidential. Unauthorized access or reproduction is prohibited.</div>
+</div>
+
+<script>
+// ============ ANSWER KEY ============
+const answers = [
+  'A','B','A','C','B','A','A','C','A','B', // 1-10
+  'B','B','C','B','A','B','B','A','C','D', // 11-20
+  'B','A','B','B','A','B','B','A','A','C', // 21-30
+  'A','B','B','B','D','B','A','B','C','B', // 31-40
+  'B','B','A','C','A','A','B','A','A','A', // 41-50
+  'A','A','A','A','A','B','A','A','A','A', // 51-60
+  'B','A','B','C','A','B','B','A','A','B', // 61-70
+  'A','A','B','A','A','C','C','A','A','C', // 71-80
+  'A','A','C','D','D','B','C','B','C','A', // 81-90
+  'B','B','A','B','C','C','B','C','C','B', // 91-100
+  'D','B','A','B','B','C','C','B','B','C', // 101-110
+  'B','B','B','B','A','B','B','B','B','A', // 111-120
+  'A','A','B','B','B','A','B','B','B','B', // 121-130
+  'B','C','A','B','B','B','A','C','B','D', // 131-140
+  'C','C','A','C','B','D','C','B','A','A', // 141-150
+  'B','B','C','B','B','A','B','D','B','C', // 151-160
+  'A','A','D','C','B','A','C','B','B','A', // 161-170
+  'C','B','B','A','B','B','B','C','B','B', // 171-180
+  'D','D','B','B','C','B','A','C','B','B', // 181-190
+  'C','A','B','A','C','A','A','B','C','B'  // 191-200
+];
+
+// ============ GENERATE ROLL NUMBER GRID ============
+function generateRollNumber() {
+  const grid = document.getElementById('rollGrid');
+  for (let col = 0; col < 7; col++) {
+    const column = document.createElement('div');
+    column.className = 'roll-column';
+
+    const digitBox = document.createElement('div');
+    digitBox.className = 'digit-box';
+    digitBox.textContent = '';
+    column.appendChild(digitBox);
+
+    for (let row = 0; row <= 9; row++) {
+      const bubble = document.createElement('div');
+      bubble.className = 'roll-bubble';
+      bubble.textContent = row;
+      column.appendChild(bubble);
+    }
+    grid.appendChild(column);
+  }
+}
+
+// ============ GENERATE BARCODE ============
+function generateBarcode(elementId) {
+  const container = document.getElementById(elementId);
+  const pattern = [3,1,1,2,1,3,1,1,2,1,1,3,2,1,1,1,3,1,2,1,1,1,2,3,1,1,2,1,3,1];
+  pattern.forEach(w => {
+    const bar = document.createElement('div');
+    bar.className = 'bar';
+    bar.style.height = (15 + Math.random() * 10) + 'px';
+    bar.style.width = w + 'px';
+    if (Math.random() > 0.7) {
+      bar.style.background = 'transparent';
+      bar.style.width = '2px';
+    }
+    container.appendChild(bar);
+  });
+}
+
+// ============ GENERATE ANSWER GRID ============
+function generateAnswerGrid(containerId, startQ, endQ, columns) {
+  const container = document.getElementById(containerId);
+  const totalQ = endQ - startQ + 1;
+  const rowsPerCol = Math.ceil(totalQ / columns);
+
+  for (let col = 0; col < columns; col++) {
+    const colDiv = document.createElement('div');
+    colDiv.className = 'answer-column';
+
+    // Header
+    const header = document.createElement('div');
+    header.className = 'answer-column-header';
+    header.innerHTML = `
+      <div class="q-label">Q#</div>
+      <div class="bubble-labels">
+        <span>Ⓐ</span><span>Ⓑ</span><span>Ⓒ</span><span>Ⓓ</span>
+      </div>
+    `;
+    colDiv.appendChild(header);
+
+    for (let row = 0; row < rowsPerCol; row++) {
+      const qNum = startQ + col * rowsPerCol + row;
+      if (qNum > endQ) break;
+
+      const rowDiv = document.createElement('div');
+      rowDiv.className = 'answer-row';
+
+      const qLabel = document.createElement('div');
+      qLabel.className = 'q-num';
+      qLabel.textContent = qNum;
+      rowDiv.appendChild(qLabel);
+
+      const bubblesDiv = document.createElement('div');
+      bubblesDiv.className = 'bubbles';
+
+      ['A', 'B', 'C', 'D'].forEach(letter => {
+        const bubble = document.createElement('div');
+        bubble.className = 'bubble';
+        bubble.setAttribute('data-q', qNum);
+        bubble.setAttribute('data-ans', letter);
+        bubble.title = `Q${qNum} - ${letter}`;
+        bubble.addEventListener('click', function() {
+          // Remove filled from siblings
+          const siblings = bubblesDiv.querySelectorAll('.bubble');
+          siblings.forEach(s => s.classList.remove('filled'));
+          this.classList.add('filled');
+        });
+        bubblesDiv.appendChild(bubble);
+      });
+
+      rowDiv.appendChild(bubblesDiv);
+      colDiv.appendChild(rowDiv);
+    }
+
+    container.appendChild(colDiv);
+  }
+}
+
+// ============ GENERATE ANSWER KEY GRID ============
+function generateAnswerKeyGrid(containerId, startQ, endQ, columns) {
+  const container = document.getElementById(containerId);
+  const totalQ = endQ - startQ + 1;
+  const rowsPerCol = Math.ceil(totalQ / columns);
+
+  for (let col = 0; col < columns; col++) {
+    const colDiv = document.createElement('div');
+    colDiv.className = 'answer-column';
+
+    const header = document.createElement('div');
+    header.className = 'answer-column-header';
+    header.innerHTML = `
+      <div class="q-label">Q#</div>
+      <div class="bubble-labels">
+        <span>Ⓐ</span><span>Ⓑ</span><span>Ⓒ</span><span>Ⓓ</span>
+      </div>
+    `;
+    colDiv.appendChild(header);
+
+    for (let row = 0; row < rowsPerCol; row++) {
+      const qNum = startQ + col * rowsPerCol + row;
+      if (qNum > endQ) break;
+
+      const rowDiv = document.createElement('div');
+      rowDiv.className = 'answer-row';
+
+      const qLabel = document.createElement('div');
+      qLabel.className = 'q-num';
+      qLabel.textContent = qNum;
+      rowDiv.appendChild(qLabel);
+
+      const bubblesDiv = document.createElement('div');
+      bubblesDiv.className = 'bubbles';
+
+      const correctAnswer = answers[qNum - 1];
+
+      ['A', 'B', 'C', 'D'].forEach(letter => {
+        const bubble = document.createElement('div');
+        bubble.className = 'bubble';
+        if (letter === correctAnswer) {
+          bubble.classList.add('filled');
+        }
+        bubblesDiv.appendChild(bubble);
+      });
+
+      rowDiv.appendChild(bubblesDiv);
+      colDiv.appendChild(rowDiv);
+    }
+
+    container.appendChild(colDiv);
+  }
+}
+
+// ============ INITIALIZE ============
+document.addEventListener('DOMContentLoaded', function() {
+  // Roll number
+  generateRollNumber();
+
+  // Barcodes
+  ['barcode1','barcode2','barcode3','barcode4','barcode5','barcode6','barcode7','barcode8'].forEach(id => {
+    generateBarcode(id);
+  });
+
+  // Page 1: Questions 1-50 (5 columns of 10)
+  generateAnswerGrid('grid1', 1, 50, 5);
+
+  // Page 2: Questions 51-100 (5 columns of 10)
+  generateAnswerGrid('grid2', 51, 100, 5);
+
+  // Page 2: Questions 101-150 (5 columns of 10)
+  generateAnswerGrid('grid3', 101, 150, 5);
+
+  // Page 3: Questions 151-200 (5 columns of 10)
+  generateAnswerGrid('grid4', 151, 200, 5);
+
+  // Page 4: Answer Key
+  generateAnswerKeyGrid('gridKey1', 1, 100, 5);
+  generateAnswerKeyGrid('gridKey2', 101, 200, 5);
+});
+</script>
+
+</body>
+</html>
